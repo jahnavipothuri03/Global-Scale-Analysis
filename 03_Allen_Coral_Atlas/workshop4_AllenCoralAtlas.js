@@ -173,4 +173,48 @@ Export.image.toDrive({
 
 Map.setCenter(151.914, -23.441, 13);
 
+// Legend for research station habitat assessment
+var legend = ui.Panel({
+  style: {
+    position: 'bottom-left',
+    padding: '10px 15px',
+    backgroundColor: 'white'
+  }
+});
 
+legend.add(ui.Label({
+  value: 'Coral Reef Habitat Assessment',
+  style: {
+    fontWeight: 'bold',
+    fontSize: '14px'
+  }
+}));
+
+function legendRow(color, label) {
+  return ui.Panel({
+    widgets: [
+      ui.Label('', {
+        backgroundColor: color,
+        padding: '9px',
+        margin: '0 8px 5px 0'
+      }),
+      ui.Label(label)
+    ],
+    layout: ui.Panel.Layout.Flow('horizontal')
+  });
+}
+
+legend.add(legendRow('#00FFFF', 'Coral/Algae Habitat'));
+legend.add(legendRow('#FF0000', '800 m Assessment Buffer'));
+legend.add(legendRow('#FFA500', 'Research Station'));
+
+legend.add(ui.Label({
+  value: 'Source: Allen Coral Atlas v2.0',
+  style: {
+    fontSize: '11px',
+    color: 'gray'
+  }
+}));
+
+Map.add(legend);
+//
