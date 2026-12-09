@@ -31,7 +31,7 @@ var field_stations = ee.FeatureCollection([HeronIsland, HamiltonIsland, LizardIs
 print('Research stations:', field_stations);
 print('Number of stations:', field_stations.size())
 // Display the station points
-Map.addLayer(field_stations, {color: 'yellow'}, 'Research stations');
+Map.addLayer(field_stations, {color: 'orange'}, 'Research stations');
 Map.centerObject(field_stations, 6);
 
 //===================================================================================
